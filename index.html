@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welp - madlud</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1a3a 0%, #0d2b5c 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(16, 42, 88, 0.8);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 30, 100, 0.4);
+            border: 1px solid rgba(64, 156, 255, 0.2);
+        }
+        
+        .header {
+            background: rgba(12, 32, 70, 0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(64, 156, 255, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4a9eff;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #2d7ff9, #004cce);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .username {
+            font-weight: 600;
+            color: #7ab1ff;
+        }
+        
+        .balance {
+            background: rgba(12, 32, 70, 0.9);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(64, 156, 255, 0.3);
+        }
+        
+        .balance-label {
+            font-size: 14px;
+            color: #8bb5ff;
+            margin-bottom: 5px;
+        }
+        
+        .balance-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a9eff;
+        }
+        
+        .section {
+            padding: 15px;
+            border-bottom: 1px solid rgba(64, 156, 255, 0.2);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #7ab1ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title::before {
+            content: "";
+            display: block;
+            width: 4px;
+            height: 18px;
+            background: #2d7ff9;
+            border-radius: 2px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .game-card {
+            background: rgba(20, 50, 100, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(64, 156, 255, 0.2);
+        }
+        
+        .game-card:hover {
+            background: rgba(30, 70, 140, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 30, 100, 0.3);
+        }
+        
+        .game-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #a8c7ff;
+        }
+        
+        .game-card p {
+            font-size: 12px;
+            color: #8bb5ff;
+            margin-bottom: 10px;
+        }
+        
+        .game-tags {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: rgba(45, 127, 249, 0.2);
+            color: #7ab1ff;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            border: 1px solid rgba(64, 156, 255, 0.3);
+        }
+        
+        .betting-interface {
+            padding: 15px;
+        }
+        
+        .multipliers {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .multiplier {
+            background: rgba(20, 50, 100, 0.6);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #7ab1ff;
+            border: 1px solid rgba(64, 156, 255, 0.2);
+            white-space: nowrap;
+        }
+        
+        .multiplier.active {
+            background: rgba(45, 127, 249, 0.3);
+            color: #a8c7ff;
+            border-color: #2d7ff9;
+        }
+        
+        .bet-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .bet-input {
+            flex: 1;
+            background: rgba(20, 50, 100, 0.6);
+            border: 1px solid rgba(64, 156, 255, 0.3);
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .bet-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .bet-btn {
+            background: rgba(45, 127, 249, 0.3);
+            border: 1px solid rgba(64, 156, 255, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            color: #a8c7ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .bet-btn:hover {
+            background: rgba(45, 127, 249, 0.5);
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #2d7ff9, #004cce);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .action-btn:hover {
+            background: linear-gradient(135deg, #3a8bff, #0055e0);
+            box-shadow: 0 4px 12px rgba(45, 127, 249, 0.4);
+        }
+        
+        .menu {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: rgba(12, 32, 70, 0.9);
+        }
+        
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #7ab1ff;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        
+        .menu-item:hover {
+            color: #a8c7ff;
+        }
+        
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(64, 156, 255, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .referral-section {
+            background: rgba(20, 50, 100, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid rgba(64, 156, 255, 0.2);
+        }
+        
+        .referral-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4a9eff;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #8bb5ff;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(64, 156, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7ab1ff;
+            font-size: 18px;
+        }
+        
+        .toggle-container {
+            display: flex;
+            background: rgba(20, 50, 100, 0.6);
+            border-radius: 20px;
+            padding: 4px;
+            margin-top: 10px;
+        }
+        
+        .toggle-option {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .toggle-option.active {
+            background: rgba(45, 127, 249, 0.3);
+            color: #a8c7ff;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #8bb5ff;
+            background: rgba(20, 50, 100, 0.4);
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welp</h1>
+            <div class="user-info">
+                <div class="avatar">M</div>
+                <div class="username">madlud</div>
+            </div>
+        </div>
+        
+        <div class="balance">
+            <div class="balance-label">Баланс</div>
+            <div class="balance-amount">P22.78</div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Партнерство</div>
+            <div class="welcome-message">
+                10% с каждого депозита! <a href="#" style="color: #4a9eff;">Перейти</a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Welp Originals</div>
+            <div class="games-grid">
+                <div class="game-card">
+                    <h3>Slots</h3>
+                    <p>Твой джекпот уже здесь!</p>
+                    <div class="game-tags">
+                        <span class="tag">X1K</span>
+                        <span class="tag">Live</span>
+                        <span class="tag">Crash</span>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <h3>Double</h3>
+                    <p>Крути барабан и выигрывай</p>
+                    <div class="game-tags">
+                        <span class="tag">X50</span>
+                        <span class="tag">Live</span>
+                        <span class="tag">Mines</span>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <h3>Tower</h3>
+                    <p>Спускайся ниже, забирай больше!</p>
+                    <div class="game-tags">
+                        <span class="tag">X1K</span>
+                        <span class="tag">Live</span>
+                        <span class="tag">Dice</span>
+                    </div>
+                </div>
+                <div class="game-card">
+                    <h3>Dice</h3>
+                    <p>Бросай кости и выигрывай</p>
+                    <div class="game-tags">
+                        <span class="tag">X6</span>
+                        <span class="tag">Live</span>
+                        <span class="tag">Dice</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Играть сейчас</div>
+            <div class="betting-interface">
+                <div class="multipliers">
+                    <div class="multiplier active">1.19x</div>
+                    <div class="multiplier">1.48x</div>
+                    <div class="multiplier">1.86x</div>
+                    <div class="multiplier">2.32x</div>
+                    <div class="multiplier">2.90x</div>
+                    <div class="multiplier">3.62x</div>
+                    <div class="multiplier">4.53x</div>
+                </div>
+                
+                <div class="bet-controls">
+                    <input type="text" class="bet-input" value="P 10">
+                    <div class="bet-buttons">
+                        <button class="bet-btn">1/2</button>
+                        <button class="bet-btn">x2</button>
+                    </div>
+                </div>
+                
+                <div class="bet-controls">
+                    <button class="bet-btn">+100</button>
+                    <button class="bet-btn">+1K</button>
+                    <button class="bet-btn">All</button>
+                    <button class="bet-btn">Clear</button>
+                </div>
+                
+                <button class="action-btn">Сделать ставку</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Реферальная система</div>
+            <div class="referral-section">
+                <div class="referral-stats">
+                    <div class="stat">
+                        <div class="stat-value">46</div>
+                        <div class="stat-label">Всего рефералов</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">P 203.24</div>
+                        <div class="stat-label">Заработано</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">P 0</div>
+                        <div class="stat-label">Доступно к выводу</div>
+                    </div>
+                </div>
+                <div class="welcome-message">
+                    Приглашайте друзей — получайте бонусы!
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Наши социальные сети</div>
+            <div class="social-links">
+                <div class="social-icon">B</div>
+                <div class="social-icon">N</div>
+                <div class="social-icon">C</div>
+            </div>
+            
+            <div class="section-title">Звуки</div>
+            <div class="toggle-container">
+                <div class="toggle-option active">Включить</div>
+                <div class="toggle-option">Отключить</div>
+            </div>
+        </div>
+        
+        <div class="menu">
+            <div class="menu-item">
+                <div class="menu-icon">H</div>
+                <span>Главная</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">S</div>
+                <span>Игры</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">P</div>
+                <span>Профиль</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">R</div>
+                <span>Рефералы</span>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">A</div>
+                <span>Еще</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Активация мультипликаторов
+        document.querySelectorAll('.multiplier').forEach(multiplier => {
+            multiplier.addEventListener('click', function() {
+                document.querySelectorAll('.multiplier').forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Активация переключателей
+        document.querySelectorAll('.toggle-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.toggle-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Обработка кнопок ставок
+        document.querySelectorAll('.bet-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = document.querySelector('.bet-input');
+                let value = input.value.replace('P ', '');
+                
+                if(this.textContent === 'Clear') {
+                    input.value = 'P 0';
+                } else if(this.textContent === 'All') {
+                    input.value = 'P 22.78';
+                } else if(this.textContent === '1/2') {
+                    input.value = 'P ' + (parseFloat(value) / 2).toFixed(2);
+                } else if(this.textContent === 'x2') {
+                    input.value = 'P ' + (parseFloat(value) * 2).toFixed(2);
+                } else if(this.textContent === '+100') {
+                    input.value = 'P ' + (parseFloat(value) + 100).toFixed(2);
+                } else if(this.textContent === '+1K') {
+                    input.value = 'P ' + (parseFloat(value) + 1000).toFixed(2);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
